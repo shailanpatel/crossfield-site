@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* Design tokens (provisional). 8px spacing system via Tailwind's 0.25rem step (2 = 8px). */
+@theme {
+  --color-forest: #14251d;
+  --color-ivory: #f4f0e6;
+  --color-ink: #171b18;
+  --color-moss: #52634f;
+  --color-stone: #d8d2c5;
+  --color-white: #ffffff;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --radius-sm: 2px;
+  --ease-quiet: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Editorial type scale. Headlines 38-48px mobile, 56-80px desktop. */
+.display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.04;
+  font-size: clamp(2.375rem, 1.55rem + 3.6vw, 5rem);
+}
+.h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+  font-size: clamp(2.375rem, 1.7rem + 2.6vw, 3.5rem);
+}
+.h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.15;
+  font-size: 1.75rem;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Visible focus on every interactive element. */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--color-ivory);
+}
+.on-light :focus-visible {
+  outline-color: var(--color-forest);
+}
+
+/* Subtle transitions only. */
+.t-quiet {
+  transition: background-color 200ms var(--ease-quiet), color 200ms var(--ease-quiet),
+    border-color 200ms var(--ease-quiet), opacity 200ms var(--ease-quiet);
+}
+
+dialog.panel {
+  border: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+}
+dialog.panel::backdrop {
+  background: rgb(20 37 29 / 0.55);
+}
+dialog.panel[open] {
+  animation: panel-in 220ms var(--ease-quiet);
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+dialog.panel.from-left[open] {
+  animation-name: panel-in-left;
+}
+@keyframes panel-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
